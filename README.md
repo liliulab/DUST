@@ -3,7 +3,7 @@
 DUST is a resource for studying somatic selection at the level of conserved protein domains. It aggregates somatic mutations across genes that share a domain and estimates selection coefficients separately for missense and protein-truncating mutations, accounting for sequence context and variation in neutral mutation rates.
 
 - **DUST Analyzer** (`dust()`) analyzes somatic mutation data in Mutation Annotation Format (MAF).
-- **DUST Explorer** (`run_explorer()`) launches a local Shiny app to query and visualize precomputed TCGA results or results generated from your own mutation data.
+- **DUST Explorer** (`run_explorer()`) launches a local Shiny app to query and visualize analysis results.
 
 ## Installation
 
