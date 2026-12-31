@@ -10,7 +10,7 @@ run_explorer <- function(result.dir = NULL, launch.browser = TRUE, ...) {
   }
 
   app_dir <- tryCatch(
-	expr = system.file("explorer", package = "DUST", mustWork = TRUE),
+	expr = system.file("dust-explorer", package = "DUST", mustWork = TRUE),
 	error = function(e) 'dust-explorer',
 	finally = {}
 	)
