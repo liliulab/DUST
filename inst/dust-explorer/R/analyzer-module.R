@@ -58,110 +58,118 @@ analyzer_resource_files <- function() {
 }
 
 initialize_dust_analyzer <- function() {
-  script_file <- file.path("../R", "r-functions.dust.R")
-  analysis_env <- new.env(parent = globalenv())
+  # script_file <- file.path("../R", "r-functions.dust.R")
+  # analysis_env <- new.env(parent = globalenv())
 
-  if (!file.exists(script_file)) {
-    return(list(
-      env = analysis_env,
-      files = character(0),
-      objects = character(0),
-      core_error = paste("Missing DUST analysis script:", script_file),
-      plot_error = NULL
-    ))
-  }
+  # if (!file.exists(script_file)) {
+    # return(list(
+      # env = analysis_env,
+      # files = character(0),
+      # objects = character(0),
+      # core_error = paste("Missing DUST analysis script:", script_file),
+      # plot_error = NULL
+    # ))
+  # }
 
-  source_error <- tryCatch({
-    sys.source(script_file, envir = analysis_env)
-    NULL
-  }, error = function(e) conditionMessage(e))
+  # source_error <- tryCatch({
+    # sys.source(script_file, envir = analysis_env)
+    # NULL
+  # }, error = function(e) conditionMessage(e))
 
-  if (!is.null(source_error)) {
-    return(list(
-      env = analysis_env,
-      files = character(0),
-      objects = character(0),
-      core_error = paste("Could not source the DUST analysis code:", source_error),
-      plot_error = NULL
-    ))
-  }
+  # if (!is.null(source_error)) {
+    # return(list(
+      # env = analysis_env,
+      # files = character(0),
+      # objects = character(0),
+      # core_error = paste("Could not source the DUST analysis code:", source_error),
+      # plot_error = NULL
+    # ))
+  # }
 
-  if (!exists("dust", envir = analysis_env, inherits = FALSE) ||
-      !is.function(get("dust", envir = analysis_env, inherits = FALSE))) {
-    return(list(
-      env = analysis_env,
-      files = character(0),
-      objects = ls(analysis_env, all.names = TRUE),
-      core_error = "The analysis script does not define dust().",
-      plot_error = NULL
-    ))
-  }
+  # if (!exists("dust", envir = analysis_env, inherits = FALSE) ||
+      # !is.function(get("dust", envir = analysis_env, inherits = FALSE))) {
+    # return(list(
+      # env = analysis_env,
+      # files = character(0),
+      # objects = ls(analysis_env, all.names = TRUE),
+      # core_error = "The analysis script does not define dust().",
+      # plot_error = NULL
+    # ))
+  # }
 
-  resource_files <- analyzer_resource_files()
-  if (!length(resource_files)) {
-    return(list(
-      env = analysis_env,
-      files = character(0),
-      objects = ls(analysis_env, all.names = TRUE),
-      core_error = paste0(
-        "No .rda or .RData files were found in ", analyzer_resource_directory,
-        ". Add the DUST reference-data files and restart the app."
-      ),
-      plot_error = NULL
-    ))
-  }
+  # resource_files <- analyzer_resource_files()
+  # if (!length(resource_files)) {
+    # return(list(
+      # env = analysis_env,
+      # files = character(0),
+      # objects = ls(analysis_env, all.names = TRUE),
+      # core_error = paste0(
+        # "No .rda or .RData files were found in ", analyzer_resource_directory,
+        # ". Add the DUST reference-data files and restart the app."
+      # ),
+      # plot_error = NULL
+    # ))
+  # }
 
-  loaded_names <- character(0)
-  load_error <- NULL
-  for (resource_file in resource_files) {
-    loaded <- tryCatch(
-      load(resource_file, envir = analysis_env),
-      error = function(e) e
-    )
-    if (inherits(loaded, "error")) {
-      load_error <- paste(
-        "Could not load", basename(resource_file), ":", conditionMessage(loaded)
-      )
-      break
-    }
-    loaded_names <- unique(c(loaded_names, loaded))
-  }
+  # loaded_names <- character(0)
+  # load_error <- NULL
+  # for (resource_file in resource_files) {
+    # loaded <- tryCatch(
+      # load(resource_file, envir = analysis_env),
+      # error = function(e) e
+    # )
+    # if (inherits(loaded, "error")) {
+      # load_error <- paste(
+        # "Could not load", basename(resource_file), ":", conditionMessage(loaded)
+      # )
+      # break
+    # }
+    # loaded_names <- unique(c(loaded_names, loaded))
+  # }
 
-  if (!is.null(load_error)) {
-    return(list(
-      env = analysis_env,
-      files = resource_files,
-      objects = loaded_names,
-      core_error = load_error,
-      plot_error = NULL
-    ))
-  }
+  # if (!is.null(load_error)) {
+    # return(list(
+      # env = analysis_env,
+      # files = resource_files,
+      # objects = loaded_names,
+      # core_error = load_error,
+      # plot_error = NULL
+    # ))
+  # }
 
-  object_exists <- function(name) exists(name, envir = analysis_env, inherits = FALSE)
-  missing_core <- analyzer_required_resource_objects[
-    !vapply(analyzer_required_resource_objects, object_exists, logical(1))
-  ]
-  missing_plot <- analyzer_plot_resource_objects[
-    !vapply(analyzer_plot_resource_objects, object_exists, logical(1))
-  ]
+  # object_exists <- function(name) exists(name, envir = analysis_env, inherits = FALSE)
+  # missing_core <- analyzer_required_resource_objects[
+    # !vapply(analyzer_required_resource_objects, object_exists, logical(1))
+  # ]
+  # missing_plot <- analyzer_plot_resource_objects[
+    # !vapply(analyzer_plot_resource_objects, object_exists, logical(1))
+  # ]
 
+  # list(
+    # env = analysis_env,
+    # files = resource_files,
+    # objects = loaded_names,
+    # core_error = if (length(missing_core)) {
+      # paste("DUST reference data are missing objects:", paste(missing_core, collapse = ", "))
+    # } else {
+      # NULL
+    # },
+    # plot_error = if (length(missing_plot)) {
+      # paste(
+        # "Mutation-distribution PDF generation requires:",
+        # paste(missing_plot, collapse = ", ")
+      # )
+    # } else {
+      # NULL
+    # }
+  # )
+  
   list(
-    env = analysis_env,
-    files = resource_files,
-    objects = loaded_names,
-    core_error = if (length(missing_core)) {
-      paste("DUST reference data are missing objects:", paste(missing_core, collapse = ", "))
-    } else {
-      NULL
-    },
-    plot_error = if (length(missing_plot)) {
-      paste(
-        "Mutation-distribution PDF generation requires:",
-        paste(missing_plot, collapse = ", ")
-      )
-    } else {
-      NULL
-    }
+      env = new.env(parent = globalenv()),
+      files = character(0),
+      objects = character(0),
+      core_error = NULL,
+      plot_error = NULL
   )
 }
 
