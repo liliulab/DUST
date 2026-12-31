@@ -30,11 +30,10 @@ library(circlize)
 library(grid)
 library(ggplot2)
 
-# utils::data(list=c(cdd.tax, cdtrack), package='DUST', envir = environment())
-data_dir = '../data/'
-if(!file.exists(file.path(data_dir, 'cdd.tax.rda'))) data_dir = 'data/'
-load(file.path(data_dir, 'cdd.tax.rda'))
-load(file.path(data_dir, 'cdtrack.rda'))
+# data_dir = '../data/'
+# if(!file.exists(file.path(data_dir, 'cdd.tax.rda'))) data_dir = 'data/'
+# load(file.path(data_dir, 'cdd.tax.rda'))
+# load(file.path(data_dir, 'cdtrack.rda'))
 
 result_dir <- getOption("result_dir", default = "results")
 result_dir <- path.expand(result_dir)
