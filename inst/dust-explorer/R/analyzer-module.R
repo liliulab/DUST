@@ -560,13 +560,13 @@ analyzer_server <- function(input, output, session) {
           stop("Could not copy the uploaded file into the analysis workspace.")
         }
 
-        incProgress(0.12, detail = "Loading DUST reference data")
-        setup <- load_dust_analyzer_resources()
-        if (!is.null(setup$core_error)) stop(setup$core_error)
-        create_plots <- isTRUE(required_run_parameter("create_plots"))
-        if (create_plots && !is.null(setup$plot_error)) {
-          stop(setup$plot_error, ". Uncheck PDF generation to run steps 1–6 without this object.")
-        }
+        # incProgress(0.12, detail = "Loading DUST reference data")
+        # setup <- load_dust_analyzer_resources()
+        # if (!is.null(setup$core_error)) stop(setup$core_error)
+        # create_plots <- isTRUE(required_run_parameter("create_plots"))
+        # if (create_plots && !is.null(setup$plot_error)) {
+          # stop(setup$plot_error, ". Uncheck PDF generation to run steps 1–6 without this object.")
+        # }
 
         n_sim <- as.integer(required_run_parameter("n_sim"))
         if (!is.finite(n_sim) || n_sim < 10 || n_sim > 10000) {
