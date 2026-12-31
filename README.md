@@ -15,8 +15,6 @@ devtools::install_github("liliulab/DUST")
 library(DUST)
 ```
 
-To reinstall DUST even if the same version is already installed, add `force = TRUE`.
-
 ## Quick start
 
 ### Analyze the TCGA cholangiocarcinoma example
@@ -26,13 +24,9 @@ The repository includes `TCGA.CHOL.somatic.maf.gz` in the `example/` directory. 
 ```r
 library(DUST)
 
-input_file <- file.path("example", "TCGA.CHOL.somatic.maf.gz")
-output_dir <- file.path("example", "TCGA.CHOL-output")
-dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
-
 dust(
-  input.file.name = input_file,
-  output.folder = output_dir,
+  input.file.name = "example/TCGA.CHOL.somatic.maf.gz",
+  output.folder = "example/",
   output.prefix = "TCGA.CHOL",
   N.sim = 1000,
   fp.cutoff.rate = 0.1,
@@ -49,22 +43,10 @@ To analyze your own data, replace `input_file` with the path to your MAF file an
 
 ### Browse the results in DUST Explorer
 
-Pass `run_explorer()` the directory containing `sel.all.RData` and the accompanying Explorer files, not the directory containing the original MAF. For the example above, you can locate that directory with:
+Pass `run_explorer()` the output.folder containing the dust() output For the example above
 
 ```r
-result_files <- list.files(
-  output_dir, pattern = "^sel\\.all\\.RData$",
-  recursive = TRUE, full.names = TRUE
-)
-stopifnot(length(result_files) == 1L)
-
-run_explorer(result.dir = dirname(result_files[[1L]]))
-```
-
-To browse downloaded precomputed TCGA results, extract the archive and point Explorer to the directory containing `sel.all.RData`:
-
-```r
-DUST::run_explorer(result.dir = "/path/to/extracted/TCGA-results")
+run_explorer(result.dir = "example/")
 ```
 
 ## Documentation
