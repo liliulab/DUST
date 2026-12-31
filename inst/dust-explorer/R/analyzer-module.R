@@ -25,7 +25,7 @@ analyzer_rounded_result_columns <- c("sel.missense", "sel.nonsense", "sel.both")
 analyzer_result_column_labels <- c("cdd.x" = "cdd", "cdd.name.x" = "cdd.name")
 
 data_dir = '../data/'
-if(!file.exists(file.path(data_dir, 'cdd.tax.rda')) data_dir = 'data/'
+if(!file.exists(file.path(data_dir, 'cdd.tax.rda'))) data_dir = 'data/'
 analyzer_resource_directory <- Sys.getenv(
   "DUST_RESOURCE_DIR",
   unset = file.path(data_dir, "data")
