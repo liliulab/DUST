@@ -1,4 +1,4 @@
-# DUST: Domains Under Selection in Tumors
+## DUST: Domains Under Selection in Tumors
 
 DUST is a resource for studying somatic selection at the level of conserved protein domains. It aggregates somatic mutations across genes that share a domain and estimates selection coefficients separately for missense and protein-truncating mutations, accounting for sequence context and variation in neutral mutation rates.
 
