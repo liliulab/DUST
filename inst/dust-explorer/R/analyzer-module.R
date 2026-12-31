@@ -57,6 +57,8 @@ analyzer_left_align_dt_options <- function(options = list()) {
   # ))
 # }
 
+  initialize_dust_analyzer <- function() ""
+
 # initialize_dust_analyzer <- function() {
   # script_file <- file.path("../R", "r-functions.dust.R")
   # analysis_env <- new.env(parent = globalenv())
@@ -165,28 +167,28 @@ analyzer_left_align_dt_options <- function(options = list()) {
   # )
 # }
 
-# load_dust_analyzer_resources <- function() {
-  # current_status <- isolate(analyzer_resource_status())
-  # current_state <- isolate(analyzer_resource_state())
-  # if (current_status %in% c("ready", "error") && !is.null(current_state)) {
-    # return(current_state)
-  # }
+load_dust_analyzer_resources <- function() {
+  current_status <- isolate(analyzer_resource_status())
+  current_state <- isolate(analyzer_resource_state())
+  if (current_status %in% c("ready", "error") && !is.null(current_state)) {
+    return(current_state)
+  }
 
-  # analyzer_resource_status("loading")
-  # setup <- tryCatch(
-    # initialize_dust_analyzer(),
-    # error = function(e) list(
-      # env = new.env(parent = globalenv()),
-      # files = character(0),
-      # objects = character(0),
-      # core_error = paste("Could not initialize DUST resources:", conditionMessage(e)),
-      # plot_error = NULL
-    # )
-  # )
-  # analyzer_resource_state(setup)
-  # analyzer_resource_status(if (is.null(setup$core_error)) "ready" else "error")
-  # setup
-# }
+  analyzer_resource_status("loading")
+  setup <- tryCatch(
+    initialize_dust_analyzer(),
+    error = function(e) list(
+      env = new.env(parent = globalenv()),
+      files = character(0),
+      objects = character(0),
+      core_error = paste("Could not initialize DUST resources:", conditionMessage(e)),
+      plot_error = NULL
+    )
+  )
+  analyzer_resource_state(setup)
+  analyzer_resource_status(if (is.null(setup$core_error)) "ready" else "error")
+  setup
+}
 
 sanitize_dust_prefix <- function(value) {
   value <- basename(as.character(value %||% "dust-analysis"))
