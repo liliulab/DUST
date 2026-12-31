@@ -305,7 +305,8 @@ capture_dust_run <- function(
     try(close(log_connection), silent = TRUE)
   }, add = TRUE)
 
-  analysis_env$dust(
+  # analysis_env$dust(
+  DUST::dust(
     input.file.name = input_file,
     output.folder = output_folder,
     output.prefix = output_prefix,
