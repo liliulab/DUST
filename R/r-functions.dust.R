@@ -175,7 +175,7 @@ parse.aggregated.mut.2024 <- function(input.file.name, output.folder='', output.
 		mut.filtered$mut_type <- ifelse(mut.filtered$type == 'fs_del', 'fs_del', mut.filtered$mut_type);
 		mut.filtered$mut_type <- ifelse(mut.filtered$type == 'inf_ins', 'inf_ins', mut.filtered$mut_type);
 		mut.filtered$mut_type <- ifelse(mut.filtered$type == 'inf_del', 'inf_del', mut.filtered$mut_type);
-		mut.filtered <- merge(mut.filtered, annotation, by.x='ensembl.gene', by.y='ensembl.gene.id', all.x=T, all.y=F);
+		mut.filtered <- merge(mut.filtered, DUST::annotation, by.x='ensembl.gene', by.y='ensembl.gene.id', all.x=T, all.y=F);
 		mut.filtered$gene.id <- as.integer(as.character(mut.filtered$gene.id.y));
 		mut.filtered$symbol <- mut.filtered$symbol.y;	
 		write.table(mut.filtered, mut.filtered.file.name, sep='\t', row.names=F, quote=F);
